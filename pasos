@@ -1,0 +1,87 @@
+1. Analizar el código base
+
+Busca esto:
+
+¿Hay diccionarios? →  se vuelven clases
+¿Hay if tipo? →  se vuelve herencia
+¿Todo está en un archivo? →  separar en MVC
+¿Funciones usan datos? →  se vuelven métodos
+
+ No te quedes leyendo mucho, solo identifica patrones.
+
+ 2. Crear el MODEL (lo más importante)
+ Paso 2.1: Crear clase base
+class Incidencia:
+    def __init__(self, codigo, usuario, descripcion):
+        ...
+    
+    def resumen(self):
+        ...
+ Paso 2.2: Crear subclases (herencia)
+class IncidenciaSoftware(Incidencia):
+    def resumen(self):
+        ...
+
+class IncidenciaHardware(Incidencia):
+    def resumen(self):
+        ...
+
+
+herencia 
+polimorfismo 
+
+ 3. Crear el CONTROLLER (cerebro del sistema)
+ Debe tener:
+1. Lista de objetos
+self.incidencias = []
+
+2. Método agregar
+pide datos
+decide tipo
+crea objeto
+
+3. Método mostrar
+recorre lista
+usa resumen()
+
+4. Método guardar
+llama a storage
+
+ 4. Crear STORAGE (persistencia)
+def guardar_incidencias_txt(lista):
+    with open(...):
+        ...
+
+👉 Regla clave:
+NO mezclar archivos con lógica del controller
+
+ 5. Crear MAIN (menú)
+controller = IncidenciaController()
+
+if opcion == "1":
+    controller.agregar_incidencia()
+
+Solo conecta, NO lógica.
+
+6. Eliminar lo viejo
+
+Diccionarios
+Funciones sueltas
+if tipo dentro de funciones grandes
+Código repetido
+
+
+ Uso de clases
+ Herencia
+ Método resumen()
+ Separación MVC
+ Persistencia (guardar_incidencias_txt)
+
+
+1. Crear clases (model) 
+2. Copiar lógica de resumen a métodos 
+3. Hacer subclases (software/hardware) 
+4. Crear controller 
+5. Mover lógica ahí 
+6. Crear storage 
+7. Conectar main 
