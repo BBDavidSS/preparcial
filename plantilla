@@ -1,0 +1,21 @@
+# MODEL
+class Base:
+    def resumen(self): pass
+
+class Hijo(Base):
+    def resumen(self): pass
+
+# CONTROLLER
+class Controller:
+    def __init__(self):
+        self.lista = []
+
+    def agregar(self): pass
+    def mostrar(self): pass
+    def guardar(self): pass
+
+# STORAGE
+def guardar(lista): pass
+
+# MAIN
+controller = Controller()
